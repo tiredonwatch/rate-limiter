@@ -1,18 +1,18 @@
 // src/config.js
 
 /**
- * Validates the developer's configuration object and blends it with sensible defaults.
- * @param {Object} config - The custom configuration options passed by the user.
- * @returns {Object} A fully validated configuration object.
+ * Validates the configuration object and merges it with defaults.
+ * @param {Object} config - Configuration options
+ * @returns {Object} Validated configuration
  */
 function validateConfig(config = {}) {
   const defaults = {
-    windowMs: 60000, // 1-minute rolling window
-    maxRequests: 100, // Max requests permitted per window
-    queueSize: 50, // Max requests allowed to wait in line
-    queueTimeout: 5000, // Max wait time in queue (5 seconds)
-    keyGenerator: (req) => req.ip || req.headers['x-forwarded-for'], // Default to client IP
-    skip: () => false, // Function to bypass rate limiting entirely
+    windowMs: 60000, // Sliding window size (ms)
+    maxRequests: 100, // Max requests per window
+    queueSize: 50, // Max queue size
+    queueTimeout: 5000, // Max queue wait time (ms)
+    keyGenerator: (req) => req.ip || req.headers['x-forwarded-for'], // Default client key generator
+    skip: () => false, // Bypass rate limiting if returns true
     onRejected: (req, res) => {
       res.status(429).json({
         error: 'Too Many Requests',
@@ -22,10 +22,9 @@ function validateConfig(config = {}) {
     },
   };
 
-  // Merge defaults with custom user values
   const merged = { ...defaults, ...config };
 
-  // Strict boundary assertions
+  // Validation
   if (typeof merged.windowMs !== 'number' || merged.windowMs <= 0) {
     throw new Error('Rate Limiter Config Error: windowMs must be a positive number.');
   }

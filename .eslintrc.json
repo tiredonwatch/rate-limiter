@@ -11,6 +11,6 @@
   },
   "rules": {
     "no-unused-vars": ["error", { "argsIgnorePattern": "^next|^req|^res" }],
-    "no-console": ["error", { "allow": ["error", "warn"] }]
+    "no-console": ["warn", { "allow": ["log", "info", "warn", "error"] }]
   }
 }

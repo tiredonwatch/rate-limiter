@@ -1,0 +1,15 @@
+node_modules/
+.git/
+.husky/
+coverage/
+.env
+.env.local
+.env.example
+.eslintrc.json
+.prettierrc
+Dockerfile
+docker-compose.yml
+.dockerignore
+tests/
+*.md
+rate-analysis/
